@@ -1,0 +1,5 @@
+aiohttp>=3.9.0
+paho-mqtt>=1.6.1,<2.0
+numpy>=1.24.0
+# eccodes needs libeccodes C library — only works in Docker
+# pip install eccodes

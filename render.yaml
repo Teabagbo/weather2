@@ -1,0 +1,29 @@
+services:
+  - type: worker
+    name: weather-bot
+    runtime: python
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "cd src && python main.py"
+    region: frankfurt
+    plan: starter
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: WIS2_BROKER_HOST
+        value: globalbroker.meteo.fr
+      - key: WIS2_BROKER_PORT
+        value: "8883"
+      - key: WIS2_BROKER_USER
+        value: everyone
+      - key: WIS2_BROKER_PASS
+        value: everyone
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+      - key: MODEL_POLL_INTERVAL
+        value: "300"
+      - key: FAST_POLL_INTERVAL
+        value: "60"
+      - key: LOG_LEVEL
+        value: INFO
